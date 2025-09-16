@@ -1,0 +1,258 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <title>Beauty Affairs</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+
+  <!-- Tailwind compiled CSS -->
+  <link href="{% static 'dist/styles.css' %}" rel="stylesheet">
+
+  <!-- Feather Icons -->
+  <script src="https://unpkg.com/feather-icons"></script>
+
+  <!-- Fonts -->
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Montserrat:wght@300;600&display=swap"
+    rel="stylesheet">
+
+  <style>
+    .brand-accent {
+      background: #FBB040;
+      color: #1a1a1a;
+    }
+
+    .brand-accent-border {
+      border-color: #FBB040;
+    }
+
+    .hero-script {
+      font-family: "Playfair Display", serif;
+    }
+
+    .ui-sans {
+      font-family: "Montserrat", sans-serif;
+    }
+  </style>
+</head>
+
+<body class="ui-sans bg-white text-gray-900 antialiased">
+
+  <!-- TOP BAR -->
+  <div class="bg-[#FBB040] text-white fixed top-0 left-0 w-full z-50">
+    <div class="brand-accent flex items-center justify-end px-3 py-1">
+      <div class="flex items-center space-x-2 text-[12px] font-semibold text-white">
+        <i data-feather="facebook"></i>
+        <i data-feather="instagram"></i>
+        <i data-feather="phone"></i>
+        <span class="ml-2">+237683120781</span>
+      </div>
+      <div class="flex items-center gap-2 font-bold text-white">
+        <a href="#" class="px-2 py-0.5  text-[11px]">NEWSLETTER</a>
+        <a href="#" class="px-2 py-0.5  text-[11px]">FAQs</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- HEADER -->
+  <header class="bg-white fixed top-[20px] left-0 w-full z-40">
+    <div class="sm:w-[60%] w-[95%] container mx-auto flex items-center justify-between px-3 py-3">
+      <!-- logo -->
+      <div class="flex items-center gap-3 mt-6">
+        <div
+          class="sm:w-30 sm:h-30 w-20 h-20 rounded-full brand-accent-border flex items-center justify-center overflow-hidden">
+          <img src="{% static 'images/logo.png' %}" alt="Beauty Affairs" class="w-30 h-30 object-contain">
+        </div>
+      </div>
+
+      <!-- search (desktop only) -->
+      <div class="hidden md:block flex-1 px-3">
+        <div class="relative">
+          <input type="search" placeholder="Search products..."
+            class="w-full rounded-full py-2 px-4 pr-10 text-sm focus:outline-none ring-2 ring-[#FBB040]" />
+          <button class="absolute right-1 top-1/2 -translate-y-1/2 px-3 py-1">
+            <i data-feather="search" class="text-[#FBB040]"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- right icons -->
+      <div class="flex items-center gap-4 text-sm font-semibold">
+        <a href="#" class="hidden md:inline-block">LOGIN/REGISTER</a>
+        <a href="#" class="text-xl"><i data-feather="heart"></i></a>
+        <a href="#" class="text-xl"><i data-feather="shopping-cart"></i></a>
+        <!-- hamburger -->
+        <button id="menu-btn" class="ml-2 md:hidden text-2xl">
+          <i data-feather="align-right"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- mobile search (below logo/icons) -->
+    <div class="block md:hidden px-3 pb-3">
+      <div class="relative">
+        <input type="search" placeholder="Search products..."
+          class="w-full rounded-full py-2 px-4 pr-10 text-sm focus:outline-none ring-2 ring-[#FBB040]" />
+        <button class="absolute right-1 top-1/2 -translate-y-1/2 px-3 py-1">
+          <i data-feather="search" class="text-[#FBB040]"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- category nav -->
+    <nav class="hidden md:block mb-2">
+      <div class="mx-auto px-3 text-sm py-2 flex justify-center gap-6 font-semibold">
+        <a class="hover:border-b-2 border-transparent hover:border-[#FBB040]" href="#">HOME</a>
+        <a class="hover:border-b-2 border-transparent hover:border-[#FBB040]" href="#">NEW</a>
+        <a class="hover:border-b-2 border-transparent hover:border-[#FBB040]" href="#">MAKEUP</a>
+        <a class="hover:border-b-2 border-transparent hover:border-[#FBB040]" href="#">SKINCARE</a>
+        <a class="hover:border-b-2 border-transparent hover:border-[#FBB040]" href="#">PERSONAL CARE</a>
+        <a class="hover:border-b-2 border-transparent hover:border-[#FBB040]" href="#">OTHER ESSENTIALS</a>
+        <a class="hover:border-b-2 border-transparent hover:border-[#FBB040]" href="#">BRANDS</a>
+      </div>
+    </nav>
+
+  </header>
+
+  <!-- MOBILE SLIDE MENU -->
+  <aside id="mobile-menu"
+    class="fixed inset-y-0 left-0 z-50 w-72 transform -translate-x-full transition-transform duration-300 bg-black text-white">
+    <div class="flex items-center justify-between p-4 border-b border-gray-700">
+      <span class="font-semibold">Menu</span>
+      <button id="close-btn" class="text-2xl"><i data-feather="x"></i></button>
+    </div>
+    <nav class="p-4 space-y-3 text-sm">
+      <a href="#" class="block py-2">Home</a>
+      <a href="#" class="block py-2">New</a>
+      <a href="#" class="block py-2">Makeup</a>
+      <a href="#" class="block py-2">Skincare</a>
+      <a href="#" class="block py-2">Personal Care</a>
+      <a href="#" class="block py-2">Other Essentials</a>
+      <a href="#" class="block py-2">Brands</a>
+      <hr class="border-gray-700 my-3">
+      <a href="#" class="block py-2">My Account</a>
+      <a href="#" class="block py-2">Cart</a>
+      <a href="#" class="block py-2">Contact</a>
+    </nav>
+  </aside>
+
+  <!-- overlay -->
+  <div id="overlay"
+    class="fixed inset-0 bg-opacity-50 opacity-0 pointer-events-none transition-opacity duration-300 z-40"></div>
+
+  <!-- CONTENT -->
+  <main class="mt-64">
+    {% block content %}{% endblock %}
+  </main>
+
+  <div class="bg-black text-white py-8">
+  <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-6 w-[90%] md:w-[80%] mx-auto px-3">
+
+    <!-- Shipping -->
+    <div class="flex items-center space-x-3">
+      <img width="80" height="45" src="{% static 'images/truck.webp' %}" alt="Shipping">
+      <div>
+        <h3 class="font-bold text-lg">NATIONWIDE SHIPPING</h3>
+        <p class="text-sm text-gray-400">Fast &amp; Reliable</p>
+      </div>
+    </div>
+
+    <!-- Payment -->
+    <div class="flex items-center space-x-3">
+      <img width="80" height="45" src="{% static 'images/secure.webp' %}" alt="Payment">
+      <div>
+        <h3 class="font-bold text-lg">ONLINE PAYMENT</h3>
+        <p class="text-sm text-gray-400">100% Secure</p>
+      </div>
+    </div>
+
+    <!-- Customer Support -->
+    <div class="flex items-center space-x-3">
+      <img width="80" height="45" src="{% static 'images/support.png' %}" alt="Support">
+      <div>
+        <h3 class="font-bold text-lg">CUSTOMER SUPPORT</h3>
+        <p class="text-sm text-gray-400">Friendly &amp; Courteous</p>
+      </div>
+    </div>
+
+    <!-- Great Prices -->
+    <div class="flex items-center space-x-3">
+      <img width="80" height="45" src="{% static 'images/investment.webp' %}" alt="Prices">
+      <div>
+        <h3 class="font-bold text-lg">GREAT PRICES</h3>
+        <p class="text-sm text-gray-400">Value For Money</p>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+
+
+
+  <!-- FOOTER -->
+  <footer class="brand-accent text-black">
+    <div class="container mx-auto px-3 py-6 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4 text-sm">
+      <div>
+        <h4 class="font-semibold mb-2">CONTACT</h4>
+        <p class="text-[13px]">metularissa@gmail.com</p>
+        <p class="text-[13px]">Phone: +237683140781</p>
+        <p class="text-[13px]">Office hours: Mon-Fri 9am - 5:30pm</p>
+      </div>
+      <div>
+        <h4 class="font-semibold mb-2">QUICK NAVIGATION</h4>
+        <ul class="space-y-1">
+          <li><a href="#">How To Shop</a></li>
+          <li><a href="#">Payments</a></li>
+          <li><a href="#">Shipping</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="font-semibold mb-2">USEFUL LINKS</h4>
+        <ul class="space-y-1">
+          <li><a href="#">Profile</a></li>
+          <li><a href="#">Cart</a></li>
+          <li><a href="#">Register</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="font-semibold mb-2">JOIN NEWSLETTER</h4>
+        <input type="email" placeholder="Enter email" class="w-full p-2 mb-2 border rounded text-sm" />
+        <button class="w-full bg-black text-white py-2 rounded text-sm">Subscribe</button>
+      </div>
+    </div>
+    <div class="text-center py-3 border-t border-black text-xs">
+      <p>BEAUTY AFFAIRS. ALL RIGHTS RESERVED 2025 | DEVELOPED BY CGURU</p>
+    </div>
+  </footer>
+
+  <!-- SCRIPTS -->
+  <script>
+    const menuBtn = document.getElementById('menu-btn');
+    const closeBtn = document.getElementById('close-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const overlay = document.getElementById('overlay');
+
+    menuBtn.addEventListener('click', () => {
+      mobileMenu.classList.remove('-translate-x-full');
+      overlay.classList.remove('opacity-0', 'pointer-events-none');
+      overlay.classList.add('opacity-100');
+    });
+
+    function closeMenu() {
+      mobileMenu.classList.add('-translate-x-full');
+      overlay.classList.add('opacity-0', 'pointer-events-none');
+      overlay.classList.remove('opacity-100');
+    }
+
+    closeBtn.addEventListener('click', closeMenu);
+    overlay.addEventListener('click', closeMenu);
+
+    // Init feather icons
+    feather.replace();
+  </script>
+</body>
+
+</html>
